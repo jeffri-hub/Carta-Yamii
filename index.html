@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yamii 💙</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', cursive;
+    background: linear-gradient(135deg,#b3e5fc,#81d4fa,#4fc3f7);
+    overflow-x:hidden;
+    text-align:center;
+    color:white;
+}
+h1{
+    margin-top:40px;
+    font-size:40px;
+}
+.card{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 0 20px rgba(0,150,255,0.3);
+}
+.timer{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.box{
+    background:#039be5;
+    padding:15px;
+    border-radius:15px;
+    min-width:70px;
+}
+.box span{
+    font-size:20px;
+    font-weight:bold;
+}
+.poema{
+    margin-top:15px;
+    font-style:italic;
+    min-height:40px;
+}
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#0288d1;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+.heart{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para ti, Yamii 💙</h1>
+<h3>Con mucho cariño, Jeffri</h3>
+
+<div class="card">
+    <h2>Tiempo desde que te conocí ⏳</h2>
+    <div class="timer">
+        <div class="box"><span id="days">0</span><br>Días</div>
+        <div class="box"><span id="hours">0</span><br>Horas</div>
+        <div class="box"><span id="minutes">0</span><br>Min</div>
+        <div class="box"><span id="seconds">0</span><br>Seg</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Un mensaje para ti 💌</h2>
+    <p style="font-size:18px; line-height:1.6;">
+        Yamii, quería dedicarte este pequeño detalle porque de verdad te tengo
+        mucho cariño y aprecio. Desde aquel 7 de octubre, nuestras conversaciones
+        diarias se han vuelto algo especial para mí.  
+        Me gusta saber que siempre estás ahí, que me escribes primero
+        y que me tienes presente. Eso habla muy bonito de ti como persona.  
+        Eres alguien hermosa por dentro y por fuera, y valoro mucho
+        la conexión que tenemos. 💙
+    </p>
+</div>
+
+<div class="card">
+    <h2>Poema sencillo 💙</h2>
+    <button onclick="poema()">Mostrar mensaje</button>
+    <div class="poema" id="poema"></div>
+</div>
+
+<p>Toca la música si deseas ambientar la carta 🎻💙</p>
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6c6c1fef9b.mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()">🎻 Música</button>
+
+<script>
+// Fecha: 7 de octubre 2024 - 5:11 PM
+const startDate = new Date("2024-10-07T17:11:00");
+
+function updateTimer(){
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor(diff/(1000*60*60)%24);
+    const minutes = Math.floor(diff/(1000*60)%60);
+    const seconds = Math.floor(diff/1000%60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+setInterval(updateTimer,1000);
+
+function poema(){
+    const contenedor = document.getElementById("poema");
+    contenedor.innerHTML = "";
+    
+    const texto = "Yamii, gracias por estar presente en mi día a día. Tu forma de escribir, de recordar y de compartir conmigo lo valoro muchísimo. Eres una persona muy especial para mí 💙";
+    
+    let i = 0;
+    function escribir(){
+        if(i < texto.length){
+            contenedor.innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escribir, 40);
+        }
+    }
+    escribir();
+}
+
+function toggleMusic(){
+    const music = document.getElementById("music");
+    music.paused ? music.play() : music.pause();
+}
+
+// Corazones azules cayendo
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💙";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
